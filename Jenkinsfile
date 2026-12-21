@@ -33,7 +33,7 @@ pipeline {
             steps { checkout scm }
         }
         stage('Build') {
-            steps { sh 'mvn -B clean compile' }
+nano Jenkinsfile            steps { sh 'mvn -B clean compile' }
         }
         stage('Test') {
             steps { sh 'mvn -B test' }
@@ -42,17 +42,17 @@ pipeline {
             }
         }
         stage('Package') {
-            steps { sh 'mvn -B package -DskipTests && test -s target/feedback.war' }
+            steps { sh 'mvn -B package -DskipTests && test -s target/student-portal.war' }
         }
         stage('Archive') {
             steps {
-                sh 'mkdir -p deploy && cp target/feedback.war deploy/feedback.war'
-                archiveArtifacts artifacts: 'deploy/feedback.war', fingerprint: true
+                sh 'mkdir -p deploy && cp target/student-portal.war deploy/student-portal.war'
+                archiveArtifacts artifacts: 'deploy/student-portal.war', fingerprint: true
             }
         }
         stage('Deploy') {
             when { anyOf { branch 'main'; expression { env.BRANCH_NAME == null } } }
-            steps { script { deployWar('deploy/feedback.war') } }
+            steps { script { deployWar('deploy/student-portal.war') } }
         }
         stage('Verify') {
             when { anyOf { branch 'main'; expression { env.BRANCH_NAME == null } } }
@@ -65,8 +65,8 @@ pipeline {
                         try {
                             sh 'rm -rf .rollback'
                             copyArtifacts projectName: env.JOB_NAME, selector: lastSuccessful(),
-                                filter: 'deploy/feedback.war', target: '.rollback', flatten: true
-                            deployWar('.rollback/feedback.war')
+                                filter: 'deploy/student-portal.war', target: '.rollback', flatten: true
+                            deployWar('.rollback/student-portal.war')
                             checkHealth()
                             echo 'Previous successful artifact restored and verified.'
                         } catch (Exception recoveryFailure) {
