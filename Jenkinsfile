@@ -33,7 +33,7 @@ pipeline {
             steps { checkout scm }
         }
         stage('Build') {
-nano Jenkinsfile            steps { sh 'mvn -B clean compile' }
+            steps { sh 'mvn -B clean compile' }
         }
         stage('Test') {
             steps { sh 'mvn -B test' }
